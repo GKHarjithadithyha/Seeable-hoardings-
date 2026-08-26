@@ -1,0 +1,32 @@
+{
+  "ci": {
+    "collect": {
+      "url": ["http://localhost:3000/"],
+      "startServerCommand": "npm run start",
+      "startServerReadyPattern": "Ready in",
+      "numberOfRuns": 3,
+      "settings": {
+        "preset": "desktop",
+        "budgets": [
+          {
+            "path": "/*",
+            "resourceSizes": [{ "resourceType": "script", "budget": 100 }]
+          }
+        ]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 1800 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+        "total-blocking-time": ["error", { "maxNumericValue": 200 }],
+        "server-response-time": ["error", { "maxNumericValue": 200 }],
+        "performance-budget": ["error", {}]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./.lighthouseci"
+    }
+  }
+}

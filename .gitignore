@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+build/
+
+# vercel
+.vercel
+
+# lighthouse ci reports
+.lighthouseci/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env*.local
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# media assets — this repo is code-only by request; these are heavy binaries
+# (photos, videos, logos, generated favicon/OG images) not meant to live in
+# git history. NOTE: src/assets/* is imported directly in component code
+# (e.g. `import logo from "@/assets/logo/...png"`), so cloning this repo and
+# running `npm run build` will fail on unresolved imports until those files
+# are added back locally — this is a deliberate tradeoff, not an oversight.
+src/assets/
+public/videos/
+public/og-default.jpg
+src/app/icon.png
+src/app/apple-icon.png
+
+# planning/spec documentation — kept out of the pushed repo by request;
+# README.md is the one exception (standard project README, not a planning doc)
+*.md
+!README.md

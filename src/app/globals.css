@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (Fontsource) — see SEEABLE_HOARDINGS_Typography.md */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/inter-tight";
+
+@theme {
+  /* Color tokens — SEEABLE_Brand_Color_Palette.md, gold locked to #D49B33 */
+  --color-ink: #0a0a0a;
+  --color-elevated: #141414;
+  --color-gold: #d49b33;
+  --color-champagne: #e8c875;
+  --color-bronze: #8c6428;
+  --color-amber: #f4c15d;
+  --color-glow: #ffd98a;
+  --color-white: #ffffff;
+  --color-silver: #f2f2f2;
+  --color-gray: #999999;
+  --color-graphite: #3a3a3a;
+  --color-charcoal: #1c1c1c;
+  --color-hairline: #2a2a2a;
+
+  /* Font tokens — SEEABLE_HOARDINGS_Typography.md */
+  --font-display: "Anton", sans-serif;
+  --font-primary: "Inter", sans-serif;
+  --font-secondary: "Inter Tight Variable", "Inter Tight", sans-serif;
+
+  /*
+   * Spacing: no custom tokens here on purpose. Tailwind's default numeric
+   * scale (base 0.25rem) already lands exactly on our 8pt scale, and naming
+   * custom --spacing-* keys "xs/sm/md/lg/xl/2xl" silently overrides Tailwind's
+   * built-in sizing keywords (e.g. max-w-md) since many utility families
+   * share that keyword namespace. Use the numeric utilities instead:
+   *   8px=2   16px=4   24px=6   48px=12   96px=24   144px=36
+   */
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-primary);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
