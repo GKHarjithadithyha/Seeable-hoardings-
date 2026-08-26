@@ -33,17 +33,13 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# media assets — this repo is code-only by request; these are heavy binaries
-# (photos, videos, logos, generated favicon/OG images) not meant to live in
-# git history. NOTE: src/assets/* is imported directly in component code
-# (e.g. `import logo from "@/assets/logo/...png"`), so cloning this repo and
-# running `npm run build` will fail on unresolved imports until those files
-# are added back locally — this is a deliberate tradeoff, not an oversight.
-src/assets/
-public/videos/
-public/og-default.jpg
-src/app/icon.png
-src/app/apple-icon.png
+# NOTE: media assets (src/assets/, public/videos/, favicons, OG image) are
+# intentionally NOT gitignored, despite an earlier "code only" request — they
+# are required for `npm run build` to succeed (src/assets/* is imported
+# directly in component code) and for the deployed site to render correctly
+# (hero video/poster, digital-infrastructure video/poster, OG image,
+# favicon). Excluding them broke the Vercel deployment; see
+# IMPLEMENTATION_PLAN.md for the full explanation.
 
 # planning/spec documentation — kept out of the pushed repo by request;
 # README.md is the one exception (standard project README, not a planning doc)
